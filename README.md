@@ -5,6 +5,7 @@
 # PlantMetBench
 
 [![DOI](https://zenodo.org/badge/1407472424.svg)](https://doi.org/10.5281/zenodo.23207246)
+[![Leaderboard](https://img.shields.io/badge/leaderboard-Codabench-2e7d32)](https://www.codabench.org/competitions/18841/)
 
 A graph machine learning benchmark for enzyme–reaction link prediction in plant metabolism.
 
@@ -21,6 +22,31 @@ cross-species taxa holdout — the model never sees the test organisms during tr
 | Split | Taxa holdout (11 val / 69 test organisms) |
 | Primary metric | P-H@50 (protein ranking hits at 50) |
 | Random P-H@50 | 50 / 8,445 ≈ 0.59% |
+
+## Leaderboard
+
+PlantMetBench has an open, permanent leaderboard on Codabench:
+**https://www.codabench.org/competitions/18841/**
+
+Two tracks are scored from one submission:
+
+| Track | Split file | Test reactions | Ranking pool | Random P-H@50 |
+|---|---|---|---|---|
+| Unseen species (taxa holdout) | `splits_taxa.pt` | 583 | 8,445 proteins | 0.59% |
+| Unseen reactions in *A. thaliana* | `splits_ath_pathway.pt` | 454 | 5,289 *A. thaliana* proteins | 0.95% |
+
+For the taxa holdout, results are also reported for *bridging* reactions (a catalyst is known in a
+training species) and *novel* reactions (no catalyst anywhere in training).
+
+To take part:
+
+1. Train on the training split and select on validation; do not use test labels for training or tuning.
+2. Score locally on the validation set with the starting kit in [`codabench/starting_kit/`](codabench/starting_kit/README.md).
+3. Write your test predictions (`predictions_taxa.tsv` and/or `predictions_ath.tsv`; for models trained with
+   this repository, `python codabench/starting_kit/export_submission.py --run-dir <run>/seed_42 --split test`),
+   zip them and upload them on Codabench.
+
+The scoring program and bundle used by the leaderboard are in [`codabench/`](codabench/).
 
 ---
 
@@ -280,6 +306,10 @@ plantmetbench/
 │       ├── compute_ec_embeddings.py           ← recompute EC one-hot (upstream only)
 │       ├── compute_organism_embeddings.py     ← recompute taxonomy MDS/multihot
 │       └── package_embedding_inputs.py        ← bundle Zenodo inputs archive
+│
+├── codabench/                 ← Codabench leaderboard: bundle, scoring program, starting kit
+│   ├── starting_kit/          ← validation data, local scorer, export_submission.py
+│   └── bundle/                ← competition.yaml, pages, scoring program, reference data
 │
 ├── training/                  ← GNN training code
 │   ├── README.md
