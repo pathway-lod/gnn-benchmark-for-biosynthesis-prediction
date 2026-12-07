@@ -1,0 +1,83 @@
+version: 2
+title: "PlantMetBench: Enzyme-Reaction Prediction in Plants"
+description: >-
+  Rank candidate enzymes for plant biosynthetic reactions. Two tracks: unseen species (taxa holdout) and
+  unseen reactions in Arabidopsis thaliana. Open benchmark built on the PlantMetBench multimodal knowledge graph.
+image: logo.png
+terms: pages/terms.md
+docker_image: codalab/codalab-legacy:py37
+enable_detailed_results: True
+registration_auto_approve: True
+pages:
+  - title: Overview
+    file: pages/overview.md
+  - title: Data
+    file: pages/data.md
+  - title: Evaluation
+    file: pages/evaluation.md
+  - title: Submission format
+    file: pages/submission.md
+tasks:
+  - index: 0
+    name: PlantMetBench tracks
+    description: Taxa holdout and A. thaliana reaction holdout, scored from one submission zip.
+    scoring_program: scoring_program
+    reference_data: reference_data
+    input_data: input_data
+phases:
+  - index: 0
+    name: PlantMetBench
+    description: Permanent leaderboard for both tracks. Open-ended; no end date.
+    start: 2026-12-07 00:00:00
+    max_submissions_per_day: 5
+    max_submissions: 100
+    execution_time_limit: 600
+    accepts_only_result_submissions: True
+    public_data: input_data
+    tasks:
+      - 0
+leaderboards:
+  - title: PlantMetBench
+    key: main
+    submission_rule: "Add_And_Delete_Multiple"
+    columns:
+      - title: "Taxa: P-H@50 (%)"
+        key: taxa_ph50
+        index: 0
+        sorting: desc
+        precision: 2
+      - title: "Taxa: bridging P-H@50"
+        key: taxa_ph50_bridging
+        index: 1
+        sorting: desc
+        precision: 2
+      - title: "Taxa: novel P-H@50"
+        key: taxa_ph50_novel
+        index: 2
+        sorting: desc
+        precision: 2
+      - title: "Taxa: P-H@10"
+        key: taxa_ph10
+        index: 3
+        sorting: desc
+        precision: 2
+      - title: "A. thaliana: P-H@50 (%)"
+        key: ath_ph50
+        index: 4
+        sorting: desc
+        precision: 2
+      - title: "A. thaliana: P-H@10"
+        key: ath_ph10
+        index: 5
+        sorting: desc
+        precision: 2
+      - title: "Taxa coverage (%)"
+        key: taxa_coverage
+        index: 6
+        sorting: desc
+        precision: 1
+      - title: "A. thaliana coverage (%)"
+        key: ath_coverage
+        index: 7
+        sorting: desc
+        precision: 1
