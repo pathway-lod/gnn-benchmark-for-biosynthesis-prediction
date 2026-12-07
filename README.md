@@ -5,9 +5,13 @@
 # PlantMetBench
 
 [![DOI](https://zenodo.org/badge/1407472424.svg)](https://doi.org/10.5281/zenodo.23207246)
+[![Preprint](https://img.shields.io/badge/preprint-ChemRxiv-b31b1b)](https://doi.org/10.26434/chemrxiv.15011165)
 [![Leaderboard](https://img.shields.io/badge/leaderboard-Codabench-2e7d32)](https://www.codabench.org/competitions/18841/)
 
 A graph machine learning benchmark for enzyme–reaction link prediction in plant metabolism.
+
+**Preprint:** Del Pup et al. (2026). *PlantMetBench: A Multimodal Knowledge Graph Benchmark for Biosynthesis Prediction.*
+ChemRxiv. https://doi.org/10.26434/chemrxiv.15011165
 
 **Task:** given a biochemical reaction from PlantMetWiki, identify which plant protein (enzyme) catalyses it.
 The benchmark uses a heterogeneous knowledge graph of 424 plant species and evaluates models under a
