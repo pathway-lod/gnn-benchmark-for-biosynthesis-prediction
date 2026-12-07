@@ -10,9 +10,6 @@
 
 A graph machine learning benchmark for enzyme–reaction link prediction in plant metabolism.
 
-**Preprint:** Del Pup et al. (2026). *PlantMetBench: A Multimodal Knowledge Graph Benchmark for Biosynthesis Prediction.*
-ChemRxiv. https://doi.org/10.26434/chemrxiv.15011165
-
 **Task:** given a biochemical reaction from PlantMetWiki, identify which plant protein (enzyme) catalyses it.
 The benchmark uses a heterogeneous knowledge graph of 424 plant species and evaluates models under a
 cross-species taxa holdout — the model never sees the test organisms during training.
